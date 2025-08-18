@@ -21,11 +21,11 @@ const PropertyCard = ({ image, name, price, details, location }: PropertyCardPro
           className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
         />
         <div className="absolute top-3 right-3 flex space-x-2">
-          <Button size="sm" variant="secondary" className="w-8 h-8 p-0 rounded-full bg-white/90 hover:bg-white">
-            <Heart className="w-4 h-4" />
+          <Button size="sm" variant="secondary" className="w-8 h-8 p-0 rounded-full bg-secondary hover:bg-secondary/90">
+            <Heart className="w-4 h-4 text-secondary-foreground" />
           </Button>
-          <Button size="sm" variant="secondary" className="w-8 h-8 p-0 rounded-full bg-white/90 hover:bg-white">
-            <Share2 className="w-4 h-4" />
+          <Button size="sm" variant="secondary" className="w-8 h-8 p-0 rounded-full bg-secondary hover:bg-secondary/90">
+            <Share2 className="w-4 h-4 text-secondary-foreground" />
           </Button>
         </div>
         <div className="absolute bottom-3 left-3">

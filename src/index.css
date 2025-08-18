@@ -8,64 +8,59 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Base colors */
-    --background: 249 250 251;
-    --foreground: 218 213 206;
+    /* Base colors - Using the provided color palette */
+    --background: 66 30% 95%; /* Light Beige (#F1F3CE) */
+    --foreground: 0 0% 10%; /* Dark text for contrast */
 
     /* Card colors */
-    --card: 0 0% 100%;
-    --card-foreground: 218 213 206;
+    --card: 0 0% 100%; /* Pure white */
+    --card-foreground: 0 0% 10%; /* Dark text */
 
     /* Popover colors */
-    --popover: 0 0% 100%;
-    --popover-foreground: 218 213 206;
+    --popover: 0 0% 100%; /* Pure white */
+    --popover-foreground: 0 0% 10%; /* Dark text */
 
-    /* Brand colors - Navy & Modern Blues */
-    --primary: 225 71% 28%;
-    --primary-foreground: 0 0% 98%;
-    --primary-light: 225 71% 45%;
-    --primary-glow: 225 71% 85%;
+    /* Brand colors - Dark Teal (#00293C) */
+    --primary: 196 100% 12%;
+    --primary-foreground: 66 30% 95%; /* Light Beige text for contrast */
+    --primary-light: 196 100% 20%;
+    --primary-glow: 196 100% 95%;
 
-    /* Secondary - Soft Greens */
-    --secondary: 158 64% 52%;
-    --secondary-foreground: 0 0% 98%;
-    --secondary-light: 158 64% 75%;
+    /* Secondary - Teal (#1E656D) */
+    --secondary: 186 56% 29%;
+    --secondary-foreground: 66 30% 95%; /* Light Beige text */
+    --secondary-light: 186 56% 40%;
 
-    /* Pastels for highlights */
-    --pastel-blue: 200 100% 92%;
-    --pastel-green: 158 64% 92%;
-    --pastel-purple: 280 60% 92%;
-    
+    /* Accent - Red-Orange (#F62A00) */
+    --accent: 10 100% 48%;
+    --accent-foreground: 0 0% 100%; /* White text */
+
     /* Muted colors */
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    /* Accent colors */
-    --accent: 200 100% 92%;
-    --accent-foreground: 225 71% 28%;
+    --muted: 66 10% 90%; /* Slightly darker beige */
+    --muted-foreground: 0 0% 40%; /* Gray text */
 
     /* Destructive */
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 84% 48%; /* Slightly darker red */
+    --destructive-foreground: 0 0% 100%; /* White text */
 
     /* Borders and inputs */
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 225 71% 28%;
+    --border: 0 0% 90%; /* Light gray */
+    --input: 0 0% 90%; /* Light gray */
+    --ring: 186 56% 29%; /* Teal focus ring */
 
-    /* Header dark theme */
-    --header-bg: 225 71% 14%;
-    --header-foreground: 0 0% 98%;
+    /* Header theme */
+    --header-bg: 196 100% 12%; /* Dark Teal */
+    --header-foreground: 66 30% 95%; /* Light Beige text */
 
     /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(225 71% 28%), hsl(225 71% 45%));
-    --gradient-pastel: linear-gradient(135deg, hsl(200 100% 92%), hsl(158 64% 92%));
-    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(210 40% 98%));
+    --gradient-primary: linear-gradient(135deg, hsl(196 100% 12%), hsl(186 56% 29%));
+    --gradient-pastel: linear-gradient(135deg, hsl(66 30% 95%), hsl(66 30% 98%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(66 30% 98%));
 
     /* Shadows */
-    --shadow-card: 0 4px 6px -1px hsl(225 71% 28% / 0.1), 0 2px 4px -1px hsl(225 71% 28% / 0.06);
-    --shadow-card-hover: 0 10px 15px -3px hsl(225 71% 28% / 0.1), 0 4px 6px -2px hsl(225 71% 28% / 0.05);
-    --shadow-glow: 0 0 20px hsl(225 71% 85% / 0.3);
+    --shadow-card: 0 2px 4px -1px hsl(196 100% 12% / 0.05), 0 1px 2px -1px hsl(196 100% 12% / 0.05);
+    --shadow-card-hover: 0 4px 6px -1px hsl(196 100% 12% / 0.1), 0 2px 4px -1px hsl(196 100% 12% / 0.06);
+    --shadow-glow: 0 0 20px hsl(186 56% 29% / 0.1);
 
     /* Border radius system */
     --radius: 0.75rem;
@@ -124,14 +119,13 @@ All colors MUST be HSL.
     --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
 
   body {
-    @apply bg-background text-foreground;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
   }
 }
