@@ -76,11 +76,11 @@ const PropertyDetails = () => {
                 
                 {/* Hero Actions */}
                 <div className="absolute top-4 right-4 flex space-x-2">
-                  <Button size="sm" variant="secondary" className="bg-white/90 hover:bg-white backdrop-blur-sm">
+                  <Button size="sm" variant="secondary" className="bg-gradient-primary hover:shadow-glow transition-all duration-300">
                     <Heart className="w-4 h-4 mr-2" />
                     Save
                   </Button>
-                  <Button size="sm" variant="secondary" className="bg-white/90 hover:bg-white backdrop-blur-sm">
+                  <Button size="sm" variant="secondary" className="bg-gradient-primary hover:shadow-glow transition-all duration-300">
                     <Share2 className="w-4 h-4 mr-2" />
                     Share
                   </Button>
@@ -89,7 +89,7 @@ const PropertyDetails = () => {
                 {/* Action Buttons */}
                 <div className="absolute bottom-4 right-4 space-x-2 flex">
                   <Link to="/neighborhood/lakshmi-enclave">
-                    <Button variant="secondary" className="bg-white/90 hover:bg-white backdrop-blur-sm">
+                    <Button variant="secondary" className="bg-gradient-primary hover:shadow-glow transition-all duration-300">
                       <MapPin className="w-4 h-4 mr-2" />
                       View Neighborhood Insights
                     </Button>
