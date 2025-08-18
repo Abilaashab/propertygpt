@@ -38,8 +38,8 @@ const PropertyDetails = () => {
   ];
 
   const loanOptions = [
-    { bank: "Bank A", emi: "₹41,200", rate: "8.5%", color: "bg-primary" },
-    { bank: "Bank B", emi: "₹39,500", rate: "8.2%", color: "bg-secondary" }
+    { bank: "Axis Bank(From Developer)",tenure:"20 years", emi: "₹41,200", rate: "8.5%", color: "bg-primary" },
+    { bank: "HDFC Bank",tenure:"15 years", emi: "₹39,500", rate: "8.2%", color: "bg-secondary" }
   ];
 
   return (
@@ -126,19 +126,19 @@ const PropertyDetails = () => {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <Card className="p-4 text-center hover:shadow-card-hover transition-all duration-300 bg-gradient-card border-0">
                   <CardContent className="p-0">
-                    <div className="text-2xl font-bold text-primary">3</div>
+                    <div className="text-2xl font-bold text-secondary">3</div>
                     <div className="text-sm text-muted-foreground">Bedrooms</div>
                   </CardContent>
                 </Card>
                 <Card className="p-4 text-center hover:shadow-card-hover transition-all duration-300 bg-gradient-card border-0">
                   <CardContent className="p-0">
-                    <div className="text-2xl font-bold text-primary">1250</div>
+                    <div className="text-2xl font-bold text-secondary">1250</div>
                     <div className="text-sm text-muted-foreground">Sq Ft</div>
                   </CardContent>
                 </Card>
                 <Card className="p-4 text-center hover:shadow-card-hover transition-all duration-300 bg-gradient-card border-0">
                   <CardContent className="p-0">
-                    <div className="text-2xl font-bold text-primary">2</div>
+                    <div className="text-2xl font-bold text-secondary">2</div>
                     <div className="text-sm text-muted-foreground">Bathrooms</div>
                   </CardContent>
                 </Card>
@@ -239,6 +239,8 @@ const PropertyDetails = () => {
                           </div>
                           <div className="text-lg font-bold text-primary">{loan.emi}</div>
                           <div className="text-sm text-muted-foreground">Monthly EMI</div>
+                          <div className="text-lg font-bold text-primary">{loan.tenure}</div>
+                          <div className="text-sm text-muted-foreground">Tenure</div>
                         </div>
                       </CardContent>
                     </Card>

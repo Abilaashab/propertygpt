@@ -90,7 +90,9 @@ const HomeHub = () => {
                   <Card className="group cursor-pointer transition-all duration-300 hover:shadow-card-hover hover:scale-105 bg-gradient-card border-0">
                     <CardContent className="p-8 text-center">
                       <div className={`${service.color} w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300`}>
+                        <div className={`${service.color} w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300`}>
                         <IconComponent className="h-8 w-8 text-primary" />
+                      </div>
                       </div>
                       <h3 className="text-lg font-semibold text-card-foreground mb-2">
                         {service.title}
