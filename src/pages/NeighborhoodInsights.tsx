@@ -1,4 +1,4 @@
-import { ArrowLeft, MapPin, TrendingUp, Shield, Droplets, Users2, GraduationCap, Dumbbell, Moon, Heart } from "lucide-react";
+import { ArrowLeft, MapPin, TrendingUp, Shield, Droplets, Users2, GraduationCap, Dumbbell, Moon, Heart, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -7,52 +7,61 @@ import { Link } from "react-router-dom";
 const NeighborhoodInsights = () => {
   // Dummy map component with property pins
   const MapContainer = () => (
-    <div className="relative w-full h-full bg-gradient-to-br from-pastel-blue to-pastel-green rounded-lg overflow-hidden">
-      {/* Map placeholder with grid pattern */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="grid grid-cols-8 grid-rows-6 h-full w-full">
-          {Array.from({ length: 48 }).map((_, i) => (
-            <div key={i} className="border border-primary/20" />
-          ))}
+    <div className="relative w-full h-full rounded-lg overflow-hidden">
+      {/* Map image background */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: 'url(/map_image.png)' }}
+      >
+        {/* Grid overlay */}
+        <div className="absolute inset-0 bg-black/10">
+          <div className="grid grid-cols-8 grid-rows-6 h-full w-full">
+            {Array.from({ length: 48 }).map((_, i) => (
+              <div key={i} className="border border-primary/30" />
+            ))}
+          </div>
         </div>
       </div>
       
-      {/* Property pins */}
-      <div className="absolute top-1/3 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-        <div className="w-4 h-4 bg-primary rounded-full border-2 border-white shadow-glow animate-pulse" />
-        <div className="text-xs text-primary font-semibold mt-1 whitespace-nowrap">Lakshmi Enclave</div>
+      {/* Current property pin with home icon */}
+      <div className="absolute top-1/3 left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+        <div className="relative">
+          <MapPin className="w-8 h-8 text-red-500 fill-current drop-shadow-lg" />
+          <Home className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-3 h-3 text-white" />
+        </div>
+        <div className="text-xs font-semibold mt-1 whitespace-nowrap text-red-500">Lakshmi Enclave</div>
       </div>
       
-      {/* Other property pins */}
+      {/* Similar property pins */}
       <div className="absolute top-1/4 left-1/3">
-        <div className="w-3 h-3 bg-secondary rounded-full border-2 border-white shadow-sm" />
+        <MapPin className="w-6 h-6 text-orange-500 fill-current drop-shadow-md" />
       </div>
       <div className="absolute top-2/3 left-2/3">
-        <div className="w-3 h-3 bg-secondary rounded-full border-2 border-white shadow-sm" />
+        <MapPin className="w-6 h-6 text-orange-500 fill-current drop-shadow-md" />
       </div>
       <div className="absolute top-1/2 left-1/4">
-        <div className="w-3 h-3 bg-secondary rounded-full border-2 border-white shadow-sm" />
+        <MapPin className="w-6 h-6 text-orange-500 fill-current drop-shadow-md" />
       </div>
       <div className="absolute top-3/4 left-3/4">
-        <div className="w-3 h-3 bg-secondary rounded-full border-2 border-white shadow-sm" />
+        <MapPin className="w-6 h-6 text-orange-500 fill-current drop-shadow-md" />
       </div>
       
       {/* Map controls */}
-      <div className="absolute top-4 right-4 space-y-2">
-        <Button size="sm" variant="secondary" className="bg-white/90 hover:bg-white">+</Button>
-        <Button size="sm" variant="secondary" className="bg-white/90 hover:bg-white">-</Button>
+      <div className="absolute top-4 right-4 space-y-3">
+        <Button size="lg" className="bg-gray-200 hover:bg-gray-300 text-black h-10 w-10 flex items-center justify-center text-xl font-bold">+</Button>
+        <Button size="lg" className="bg-gray-200 hover:bg-gray-300 text-black h-10 w-10 flex items-center justify-center text-xl font-bold">-</Button>
       </div>
       
       {/* Legend */}
       <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm p-3 rounded-lg">
         <div className="text-xs font-medium text-card-foreground mb-2">Legend</div>
-        <div className="space-y-1">
+        <div className="space-y-2">
           <div className="flex items-center space-x-2">
-            <div className="w-2 h-2 bg-primary rounded-full" />
+            <MapPin className="w-4 h-4 text-red-500 fill-current" />
             <span className="text-xs text-muted-foreground">Current Property</span>
           </div>
           <div className="flex items-center space-x-2">
-            <div className="w-2 h-2 bg-secondary rounded-full" />
+            <MapPin className="w-4 h-4 text-orange-500 fill-current" />
             <span className="text-xs text-muted-foreground">Similar Properties</span>
           </div>
         </div>
