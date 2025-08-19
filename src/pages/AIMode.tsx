@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Send, Bot, TrendingUp, MapPin, Home, DollarSign, School, Car, Heart, BarChart3, ToggleLeft } from "lucide-react";
+import { Send, Bot, TrendingUp, MapPin, Home, DollarSign, School, Car, Heart, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -113,17 +114,13 @@ const AIMode = ({ onToggleAIMode }: { onToggleAIMode: () => void }) => {
               </div>
             </div>
             
-            <div className="flex items-center space-x-2">
-              <span className="text-sm text-header-foreground">AI Mode</span>
-              <Button
-                onClick={onToggleAIMode}
-                variant="outline"
-                size="sm"
-                className="bg-green-500/20 border-green-500/30 text-green-400 hover:bg-green-500/30"
-              >
-                <ToggleLeft className="w-4 h-4 mr-1 rotate-180" />
-                On
-              </Button>
+            <div className="flex items-center space-x-2 bg-header-foreground/10 rounded-lg px-3 py-2">
+              <Bot className="w-4 h-4 text-secondary" />
+              <span className="text-header-foreground text-sm font-medium">AI Mode</span>
+              <Switch 
+                checked={true}
+                onCheckedChange={onToggleAIMode}
+              />
             </div>
           </div>
         </div>
