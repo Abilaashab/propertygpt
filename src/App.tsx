@@ -9,6 +9,7 @@ import PropertyDetails from "./pages/PropertyDetails";
 import PropertyAssistant from "./pages/PropertyAssistant";
 import HomeHub from "./pages/HomeHub";
 import NeighborhoodInsights from "./pages/NeighborhoodInsights";
+import NeighborhoodComparison from "./pages/NeighborhoodComparison";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -26,6 +27,7 @@ const App = () => (
             <Route path="/assistant/:id" element={<PropertyAssistant />} />
             <Route path="/home-hub" element={<HomeHub />} />
             <Route path="/neighborhood/:id" element={<NeighborhoodInsights />} />
+            <Route path="/compare-neighborhoods" element={<NeighborhoodComparison />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

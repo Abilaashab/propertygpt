@@ -243,9 +243,11 @@ const NeighborhoodInsights = () => {
 
         {/* Footer */}
         <div className="mt-12 text-center">
-          <Button className="bg-gradient-primary hover:shadow-glow transition-all duration-300">
-            Compare with Other Neighborhoods →
-          </Button>
+          <Link to="/compare-neighborhoods">
+            <Button className="bg-gradient-primary hover:shadow-glow transition-all duration-300">
+              Compare with Other Neighborhoods →
+            </Button>
+          </Link>
         </div>
       </div>
     </div>

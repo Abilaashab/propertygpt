@@ -1,6 +1,6 @@
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
-import { Bot, Home } from "lucide-react";
+import { Bot, Home, LayoutGrid } from "lucide-react";
 import { Link } from "react-router-dom";
 
 interface HeaderProps {
@@ -26,6 +26,12 @@ const Header = ({ isAIMode = false, onAIModeToggle }: HeaderProps) => {
 
           {/* Navigation and AI Mode Toggle */}
           <div className="flex items-center space-x-4">
+            <Link to="/compare-neighborhoods">
+              <Button variant="ghost" size="sm" className="text-header-foreground hover:bg-header-foreground/10">
+                <LayoutGrid className="w-4 h-4 mr-2" />
+                Local Lens
+              </Button>
+            </Link>
             <Link to="/home-hub">
               <Button variant="ghost" size="sm" className="text-header-foreground hover:bg-header-foreground/10">
                 <Home className="w-4 h-4 mr-2" />
