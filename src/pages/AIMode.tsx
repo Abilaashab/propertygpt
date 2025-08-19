@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Send, Bot, TrendingUp, MapPin, Home, DollarSign, School, Car, Heart, BarChart3 } from "lucide-react";
+import { Send, Bot, TrendingUp, MapPin, Home, DollarSign, School, Car, Heart, BarChart3, ToggleLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
@@ -9,17 +9,17 @@ import property2 from "@/assets/property2.jpg";
 import property3 from "@/assets/property3.jpg";
 import { Link } from "react-router-dom";
 
-const AIMode = () => {
+const AIMode = ({ onToggleAIMode }: { onToggleAIMode: () => void }) => {
   const [messages, setMessages] = useState([
     {
       id: 1,
       type: "ai",
-      content: "Hi! I'm PropertyGPT, your intelligent real estate assistant. I can help you find the perfect property based on your preferences, budget, and lifestyle needs. Try asking me something like 'Show me 3BHK apartments under ₹80L near metro stations'.",
+      content: "Hi! I'm PropertyGPT, your intelligent real estate assistant. I can help you find the perfect property based on your preferences, budget, and lifestyle needs.",
       timestamp: "2:30 PM"
     }
   ]);
 
-  const [currentQuery, setCurrentQuery] = useState("");
+  const [currentQuery, setCurrentQuery] = useState("Show me 3BHK apartments under ₹80L near metro stations");
   const [activeFilters, setActiveFilters] = useState<string[]>([]);
 
   const filterChips = [
@@ -81,7 +81,7 @@ const AIMode = () => {
         const aiResponse = {
           id: messages.length + 2,
           type: "ai" as const,
-          content: "I found 3 properties that match your criteria. Here's the analysis: Property A (Lakshmi Enclave) is closest to metro but slightly pricier. Property B (Green Valley) offers the best value with pet-friendly amenities. Property C (Sunrise Heights) has the largest living space but metro access is still under development.",
+          content: "Sure! Here are some properties that match your search",
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         };
         setMessages(prev => [...prev, aiResponse]);
@@ -102,13 +102,28 @@ const AIMode = () => {
       {/* Header */}
       <header className="bg-header/95 backdrop-blur-sm border-b border-header/20 sticky top-0 z-50">
         <div className="container mx-auto px-6 py-4">
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-gradient-primary rounded-lg flex items-center justify-center">
-              <Bot className="w-6 h-6 text-white" />
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-3">
+              <div className="w-10 h-10 bg-gradient-primary rounded-lg flex items-center justify-center">
+                <Bot className="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <h1 className="text-header-foreground text-xl font-bold">PropertyGPT</h1>
+                <p className="text-header-foreground/70 text-sm">Your Real Estate Assistant</p>
+              </div>
             </div>
-            <div>
-              <h1 className="text-header-foreground text-xl font-bold">PropertyGPT</h1>
-              <p className="text-header-foreground/70 text-sm">Your Real Estate Assistant</p>
+            
+            <div className="flex items-center space-x-2">
+              <span className="text-sm text-header-foreground">AI Mode</span>
+              <Button
+                onClick={onToggleAIMode}
+                variant="outline"
+                size="sm"
+                className="bg-green-500/20 border-green-500/30 text-green-400 hover:bg-green-500/30"
+              >
+                <ToggleLeft className="w-4 h-4 mr-1 rotate-180" />
+                On
+              </Button>
             </div>
           </div>
         </div>

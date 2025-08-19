@@ -9,7 +9,7 @@ const Index = () => {
   const [isAIMode, setIsAIMode] = useState(false);
 
   if (isAIMode) {
-    return <AIMode />;
+    return <AIMode onToggleAIMode={() => setIsAIMode(false)} />;
   }
 
   return (
