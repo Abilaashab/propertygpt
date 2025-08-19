@@ -22,6 +22,7 @@ const AIMode = ({ onToggleAIMode }: { onToggleAIMode: () => void }) => {
 
   const [currentQuery, setCurrentQuery] = useState("Show me 3BHK apartments under ₹80L near metro stations");
   const [activeFilters, setActiveFilters] = useState<string[]>([]);
+  const [hasSearched, setHasSearched] = useState(false);
 
   const filterChips = [
     { label: "Pet Friendly", icon: Heart },
@@ -32,9 +33,44 @@ const AIMode = ({ onToggleAIMode }: { onToggleAIMode: () => void }) => {
     { label: "IT Hub Proximity", icon: MapPin }
   ];
 
-  const [propertyResults] = useState([
+  // Suggested properties (shown initially)
+  const suggestedProperties = [
     {
       id: 1,
+      name: "Royal Gardens",
+      price: "₹65L",
+      location: "Koramangala, Bengaluru",
+      bedrooms: 2,
+      sqft: 1100,
+      image: property1,
+      highlights: ["Prime location", "Modern amenities", "Great connectivity"]
+    },
+    {
+      id: 2,
+      name: "Urban Heights",
+      price: "₹85L",
+      location: "Indiranagar, Bengaluru",
+      bedrooms: 3,
+      sqft: 1400,
+      image: property2,
+      highlights: ["Luxury finishes", "Rooftop garden", "Metro nearby"]
+    },
+    {
+      id: 3,
+      name: "Tech Valley Residency",
+      price: "₹92L",
+      location: "HSR Layout, Bengaluru",
+      bedrooms: 3,
+      sqft: 1350,
+      image: property3,
+      highlights: ["IT hub proximity", "Premium society", "Swimming pool"]
+    }
+  ];
+
+  // Matching properties (shown after search)
+  const matchingProperties = [
+    {
+      id: 4,
       name: "Lakshmi Enclave",
       price: "₹78L",
       location: "Whitefield, Bengaluru",
@@ -44,7 +80,7 @@ const AIMode = ({ onToggleAIMode }: { onToggleAIMode: () => void }) => {
       highlights: ["Metro 800m", "Top schools nearby", "IT corridor"]
     },
     {
-      id: 2,
+      id: 5,
       name: "Green Valley Apartments",
       price: "₹72L",
       location: "Electronic City, Bengaluru",
@@ -54,7 +90,7 @@ const AIMode = ({ onToggleAIMode }: { onToggleAIMode: () => void }) => {
       highlights: ["Pet friendly", "Low flood risk", "Good resale"]
     },
     {
-      id: 3,
+      id: 6,
       name: "Sunrise Heights",
       price: "₹79L",
       location: "Sarjapur Road, Bengaluru",
@@ -63,7 +99,9 @@ const AIMode = ({ onToggleAIMode }: { onToggleAIMode: () => void }) => {
       image: property3,
       highlights: ["Spacious", "Premium location", "Metro planned"]
     }
-  ]);
+  ];
+
+  const currentProperties = hasSearched ? matchingProperties : suggestedProperties;
 
   const handleSendMessage = () => {
     if (currentQuery.trim()) {
@@ -76,6 +114,7 @@ const AIMode = ({ onToggleAIMode }: { onToggleAIMode: () => void }) => {
       
       setMessages([...messages, userMessage]);
       setCurrentQuery("");
+      setHasSearched(true);
       
       // Simulate AI response
       setTimeout(() => {
@@ -219,12 +258,16 @@ const AIMode = ({ onToggleAIMode }: { onToggleAIMode: () => void }) => {
           {/* Property Results - Right Side */}
           <div className="flex flex-col">
             <div className="mb-4">
-              <h2 className="text-lg font-semibold text-primary">Matching Properties</h2>
-              <p className="text-sm text-muted-foreground">Found {propertyResults.length} properties based on your criteria</p>
+              <h2 className="text-lg font-semibold text-primary">
+                {hasSearched ? "Matching Properties" : "Suggested Properties"}
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                {hasSearched ? `Found ${currentProperties.length} properties based on your criteria` : `Here are ${currentProperties.length} properties you might like`}
+              </p>
             </div>
             
             <div className="flex-1 overflow-y-auto space-y-4">
-              {propertyResults.map((property) => (
+              {currentProperties.map((property) => (
                 <Card key={property.id} className="border-0 shadow-card-hover bg-card/95 backdrop-blur-sm hover:scale-105 transition-all duration-300 group">
                   <CardContent className="p-4">
                     <div className="flex space-x-4">
