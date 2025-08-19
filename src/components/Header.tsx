@@ -3,7 +3,12 @@ import { Button } from "@/components/ui/button";
 import { Bot, Home } from "lucide-react";
 import { Link } from "react-router-dom";
 
-const Header = () => {
+interface HeaderProps {
+  isAIMode?: boolean;
+  onAIModeToggle?: (enabled: boolean) => void;
+}
+
+const Header = ({ isAIMode = false, onAIModeToggle }: HeaderProps) => {
   return (
     <header className="bg-header border-b border-header/20 sticky top-0 z-50 backdrop-blur-sm">
       <div className="container mx-auto px-4 py-4">
@@ -30,7 +35,10 @@ const Header = () => {
             <div className="flex items-center space-x-2 bg-header-foreground/10 rounded-lg px-3 py-2">
               <Bot className="w-4 h-4 text-secondary" />
               <span className="text-header-foreground text-sm font-medium">AI Mode</span>
-              <Switch />
+              <Switch 
+                checked={isAIMode}
+                onCheckedChange={onAIModeToggle}
+              />
             </div>
           </div>
         </div>
