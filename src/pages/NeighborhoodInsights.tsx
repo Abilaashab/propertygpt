@@ -1,10 +1,140 @@
-import { ArrowLeft, MapPin, TrendingUp, Shield, Droplets, Users2, GraduationCap, Dumbbell, Moon, Heart, Home } from "lucide-react";
+import { ArrowLeft, MapPin, TrendingUp, Shield, Droplets, Users2, GraduationCap, Dumbbell, Moon, Heart, Home, Youtube, Twitter, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Link } from "react-router-dom";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { useState } from "react";
+
+const SocialMediaCard = ({ post }: { post: any }) => (
+  <Card className="overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1 h-full flex flex-col">
+    {post.image && (
+      <div className="relative h-40 overflow-hidden">
+        <img 
+          src={post.image} 
+          alt={post.title || post.content.substring(0, 30)} 
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute top-2 left-2 flex items-center space-x-1 bg-black/70 text-white text-xs px-2 py-1 rounded-full">
+          {post.icon}
+          <span>{post.platform}</span>
+        </div>
+      </div>
+    )}
+    <CardContent className="p-4 flex-1 flex flex-col">
+      <div className="flex-1">
+        {post.title && (
+          <h3 className="font-semibold text-lg mb-2 line-clamp-2">{post.title}</h3>
+        )}
+        <p className="text-muted-foreground text-sm mb-4 line-clamp-3">
+          {post.content}
+        </p>
+      </div>
+      
+      <div className="mt-auto">
+        <div className="flex items-center justify-between text-xs text-muted-foreground mb-3">
+          <div className="flex items-center space-x-2">
+            <Avatar className="h-6 w-6">
+              <AvatarImage src={`https://ui-avatars.com/api/?name=${encodeURIComponent(post.author)}&background=random`} />
+              <AvatarFallback>{post.author.charAt(0)}</AvatarFallback>
+            </Avatar>
+            <span>{post.author}</span>
+          </div>
+          <span>{post.date}</span>
+        </div>
+        
+        <div className="flex items-center justify-between">
+          <span className="text-xs text-muted-foreground">{post.stats}</span>
+          <a 
+            href={post.url} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="text-sm font-medium text-primary hover:underline flex items-center"
+          >
+            View on {post.platform} <ArrowLeft className="w-4 h-4 ml-1 transform rotate-180" />
+          </a>
+        </div>
+      </div>
+    </CardContent>
+  </Card>
+);
 
 const NeighborhoodInsights = () => {
+  const [selectedNeighborhood, setSelectedNeighborhood] = useState('Whitefield');
+  
+  const neighborhoodOptions = [
+    { value: 'Whitefield', label: 'Whitefield' },
+    { value: 'Koramangala', label: 'Koramangala' },
+    { value: 'Indiranagar', label: 'Indiranagar' },
+    { value: 'HSR Layout', label: 'HSR Layout' },
+    { value: 'JP Nagar', label: 'JP Nagar' },
+  ];
+  
+  const socialMediaPosts = {
+    Whitefield: [
+      {
+        id: 1,
+        platform: 'YouTube',
+        icon: <Youtube className="w-5 h-5 text-red-600" />,
+        title: 'Whitefield vs Electronic City – Which is Better to Live?',
+        content: 'Comparing two of Bangalore\'s most popular IT hubs for living, schools, and amenities.',
+        author: 'Bangalore Living Guide',
+        date: '1 week ago',
+        stats: '2.4K views',
+        image: '/youtube_thumbnail.jpeg',
+        url: 'https://youtube.com/whitefield-vs-electronic-city',
+      },
+      {
+        id: 2,
+        platform: 'Reddit',
+        icon: <div className="w-5 h-5 flex items-center justify-center bg-orange-500 text-white rounded text-xs">R</div>,
+        title: 'How is Whitefield for families? Schools & safety?',
+        content: 'Moving to Whitefield with family. How are the international schools and overall safety in the area?',
+        author: 'u/relocating_family',
+        date: '2 weeks ago',
+        stats: '157 upvotes',
+        image: '/reddit_thumbnail.jpeg',
+        url: 'https://reddit.com/whitefield-families',
+      },
+      {
+        id: 3,
+        platform: 'Twitter',
+        icon: <Twitter className="w-5 h-5 text-blue-400" />,
+        title: '',
+        content: 'Whitefield metro extension is finally here 🙌 #Bangalore #Whitefield #Metro',
+        author: '@BangaloreUpdates',
+        date: '3 days ago',
+        stats: '523 retweets',
+        image: '/twitter_thumbnail.jpeg',
+        url: 'https://twitter.com/bangaloreupdates/status/12345',
+      },
+      {
+        id: 4,
+        platform: 'Instagram',
+        icon: <Instagram className="w-5 h-5 text-pink-600" />,
+        title: '',
+        content: 'Evenings at Phoenix Mall, Whitefield ✨ #WhitefieldLife #Bangalore',
+        author: 'explore_whitefield',
+        date: '2 days ago',
+        stats: '1.2K likes',
+        image: '/instagram_thumbnail.jpeg',
+        url: 'https://instagram.com/p/whitefield-mall',
+      },
+    ],
+    Koramangala: [
+      // Similar structure for other neighborhoods
+    ],
+    Indiranagar: [
+      // Similar structure for other neighborhoods
+    ],
+    'HSR Layout': [
+      // Similar structure for other neighborhoods
+    ],
+    'JP Nagar': [
+      // Similar structure for other neighborhoods
+    ],
+  };
   // Dummy map component with property pins
   const MapContainer = () => (
     <div className="relative w-full h-full rounded-lg overflow-hidden">
@@ -248,6 +378,79 @@ const NeighborhoodInsights = () => {
               </CardContent>
             </Card>
           </div>
+        </div>
+
+        {/* Community Buzz Section */}
+        <div className="mt-12">
+          <Card className="border-0 shadow-card bg-gradient-card">
+            <CardHeader>
+              <div className="flex flex-col md:flex-row md:items-center md:justify-between">
+                <CardTitle className="text-2xl text-primary flex items-center">
+                  <Users2 className="w-6 h-6 mr-2" />
+                  Community Buzz – {selectedNeighborhood}
+                </CardTitle>
+                <div className="mt-3 md:mt-0
+                  ">
+                  <select
+                    value={selectedNeighborhood}
+                    onChange={(e) => setSelectedNeighborhood(e.target.value)}
+                    className="bg-white/50 border border-border rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+                  >
+                    {neighborhoodOptions.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <Tabs defaultValue="all" className="w-full">
+                <div className="flex flex-wrap gap-2 mb-6">
+                  <TabsList className="bg-transparent p-0 w-full justify-start">
+                    <TabsTrigger value="all" className="px-4 py-2 rounded-full data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+                      All
+                    </TabsTrigger>
+                    <TabsTrigger value="youtube" className="px-4 py-2 rounded-full data-[state=active]:bg-red-100 data-[state=active]:text-red-700">
+                      <Youtube className="w-4 h-4 mr-2" /> YouTube
+                    </TabsTrigger>
+                    <TabsTrigger value="twitter" className="px-4 py-2 rounded-full data-[state=active]:bg-blue-100 data-[state=active]:text-blue-700">
+                      <Twitter className="w-4 h-4 mr-2" /> X
+                    </TabsTrigger>
+                    <TabsTrigger value="reddit" className="px-4 py-2 rounded-full data-[state=active]:bg-orange-100 data-[state=active]:text-orange-700">
+                      <div className="w-4 h-4 mr-2 flex items-center justify-center bg-orange-500 text-white text-xs rounded">R</div>
+                      Reddit
+                    </TabsTrigger>
+                    <TabsTrigger value="instagram" className="px-4 py-2 rounded-full data-[state=active]:bg-pink-100 data-[state=active]:text-pink-700">
+                      <Instagram className="w-4 h-4 mr-2" /> Instagram
+                    </TabsTrigger>
+                  </TabsList>
+                </div>
+
+                <TabsContent value="all" className="mt-0">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {socialMediaPosts[selectedNeighborhood as keyof typeof socialMediaPosts]?.map((post: any) => (
+                      <SocialMediaCard key={post.id} post={post} />
+                    ))}
+                  </div>
+                </TabsContent>
+                
+                {['youtube', 'twitter', 'reddit', 'instagram'].map((platform) => (
+                  <TabsContent key={platform} value={platform} className="mt-0">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      {socialMediaPosts[selectedNeighborhood as keyof typeof socialMediaPosts]
+                        ?.filter((post: any) => post.platform.toLowerCase() === platform || 
+                          (platform === 'twitter' && post.platform === 'X'))
+                        .map((post: any) => (
+                          <SocialMediaCard key={post.id} post={post} />
+                        ))}
+                    </div>
+                  </TabsContent>
+                ))}
+              </Tabs>
+            </CardContent>
+          </Card>
         </div>
 
         {/* Footer */}

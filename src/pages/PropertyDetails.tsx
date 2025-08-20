@@ -1,4 +1,6 @@
-import { ArrowLeft, Eye, Camera, Heart, Share2, MapPin, Car, Train, GraduationCap, Shield, Users, TrendingUp, Calculator, MessageCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, Eye, Camera, Heart, Share2, MapPin, Car, Train, GraduationCap, Shield, Users, TrendingUp, Calculator, MessageCircle, Youtube, Twitter, Instagram } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -41,6 +43,111 @@ const PropertyDetails = () => {
     { bank: "Axis Bank(From Developer)",tenure:"20 years", emi: "₹41,200", rate: "8.5%", color: "bg-primary" },
     { bank: "HDFC Bank",tenure:"15 years", emi: "₹39,500", rate: "8.2%", color: "bg-secondary" }
   ];
+
+  const socialMediaPosts = [
+    {
+      id: 1,
+      platform: 'YouTube',
+      icon: <Youtube className="w-5 h-5 text-red-600" />,
+      title: 'Best Areas to Live in Bengaluru – Whitefield Review',
+      content: 'Whitefield has transformed into a premium residential area with excellent infrastructure and connectivity.',
+      author: 'Bengaluru Living',
+      date: '2 weeks ago',
+      stats: '1.2K views',
+      image: '/youtube_thumbnail.jpeg',
+      url: 'https://youtube.com/whitefield-review',
+    },
+    {
+      id: 2,
+      platform: 'Reddit',
+      icon: <div className="w-5 h-5 flex items-center justify-center bg-orange-500 text-white rounded">R</div>,
+      title: 'Anyone living in Whitefield? Commute experience?',
+      content: 'I\'ve been living in Whitefield for 2 years now. The metro has made commuting much better, but traffic can still be heavy during peak hours.',
+      author: 'u/whitefield_resident',
+      date: '1 month ago',
+      stats: '231 upvotes',
+      image: '/reddit_thumbnail.jpeg',
+      url: 'https://reddit.com/whitefield-commute',
+    },
+    {
+      id: 3,
+      platform: 'Twitter',
+      icon: <Twitter className="w-5 h-5 text-blue-400" />,
+      title: '',
+      content: 'Property prices in Whitefield are booming! 🚀 #BangaloreRealEstate',
+      author: '@RealEstateGuru',
+      date: '3 days ago',
+      stats: '45 retweets',
+      image: '/twitter_thumbnail.jpeg',
+      url: 'https://twitter.com/realestateguru/status/12345',
+    },
+    {
+      id: 4,
+      platform: 'Instagram',
+      icon: <Instagram className="w-5 h-5 text-pink-600" />,
+      title: '',
+      content: 'Morning jogs in Whitefield parks are so refreshing 🌳 #WhitefieldLife',
+      author: 'fitness_enthusiast',
+      date: '1 day ago',
+      stats: '342 likes',
+      image: '/instagram_thumbnail.jpeg',
+      url: 'https://instagram.com/p/whitefield-park',
+    },
+  ];
+
+  // Social Media Card Component
+  const SocialMediaCard = ({ post }: { post: any }) => (
+    <Card className="overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1 h-full flex flex-col">
+      {post.image && (
+        <div className="relative h-40 overflow-hidden">
+          <img 
+            src={post.image} 
+            alt={post.title || post.content.substring(0, 30)} 
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute top-2 left-2 flex items-center space-x-1 bg-black/70 text-white text-xs px-2 py-1 rounded-full">
+            {post.icon}
+            <span>{post.platform}</span>
+          </div>
+        </div>
+      )}
+      <CardContent className="p-4 flex-1 flex flex-col">
+        <div className="flex-1">
+          {post.title && (
+            <h3 className="font-semibold text-lg mb-2 line-clamp-2">{post.title}</h3>
+          )}
+          <p className="text-muted-foreground text-sm mb-4 line-clamp-3">
+            {post.content}
+          </p>
+        </div>
+        
+        <div className="mt-auto">
+          <div className="flex items-center justify-between text-xs text-muted-foreground mb-3">
+            <div className="flex items-center space-x-2">
+              <Avatar className="h-6 w-6">
+                <AvatarImage src={`https://ui-avatars.com/api/?name=${encodeURIComponent(post.author)}&background=random`} />
+                <AvatarFallback>{post.author.charAt(0)}</AvatarFallback>
+              </Avatar>
+              <span>{post.author}</span>
+            </div>
+            <span>{post.date}</span>
+          </div>
+          
+          <div className="flex items-center justify-between">
+            <span className="text-xs text-muted-foreground">{post.stats}</span>
+            <a 
+              href={post.url} 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-sm font-medium text-primary hover:underline flex items-center"
+            >
+              View on {post.platform} <ArrowRight className="w-4 h-4 ml-1" />
+            </a>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
 
   return (
     <div className="min-h-screen bg-background">
@@ -213,6 +320,61 @@ const PropertyDetails = () => {
                     </p>
                   </div>
                 </div>
+              </CardContent>
+            </Card>
+
+            {/* What People Say */}
+            <Card className="border-0 shadow-card bg-gradient-card">
+              <CardHeader>
+                <CardTitle className="text-2xl text-primary flex items-center">
+                  <Users className="w-6 h-6 mr-2" />
+                  What People Say – Whitefield
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <Tabs defaultValue="all" className="w-full">
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    <TabsList className="bg-transparent p-0 w-full justify-start">
+                      <TabsTrigger value="all" className="px-4 py-2 rounded-full data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+                        All
+                      </TabsTrigger>
+                      <TabsTrigger value="youtube" className="px-4 py-2 rounded-full data-[state=active]:bg-red-100 data-[state=active]:text-red-700">
+                        <Youtube className="w-4 h-4 mr-2" /> YouTube
+                      </TabsTrigger>
+                      <TabsTrigger value="twitter" className="px-4 py-2 rounded-full data-[state=active]:bg-blue-100 data-[state=active]:text-blue-700">
+                        <Twitter className="w-4 h-4 mr-2" /> X
+                      </TabsTrigger>
+                      <TabsTrigger value="reddit" className="px-4 py-2 rounded-full data-[state=active]:bg-orange-100 data-[state=active]:text-orange-700">
+                        <div className="w-4 h-4 mr-2 flex items-center justify-center bg-orange-500 text-white text-xs rounded">R</div>
+                        Reddit
+                      </TabsTrigger>
+                      <TabsTrigger value="instagram" className="px-4 py-2 rounded-full data-[state=active]:bg-pink-100 data-[state=active]:text-pink-700">
+                        <Instagram className="w-4 h-4 mr-2" /> Instagram
+                      </TabsTrigger>
+                    </TabsList>
+                  </div>
+
+                  <TabsContent value="all" className="mt-0">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      {socialMediaPosts.map((post) => (
+                        <SocialMediaCard key={post.id} post={post} />
+                      ))}
+                    </div>
+                  </TabsContent>
+                  
+                  {['youtube', 'twitter', 'reddit', 'instagram'].map((platform) => (
+                    <TabsContent key={platform} value={platform} className="mt-0">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {socialMediaPosts
+                          .filter(post => post.platform.toLowerCase() === platform || 
+                            (platform === 'twitter' && post.platform === 'Twitter'))
+                          .map((post) => (
+                            <SocialMediaCard key={post.id} post={post} />
+                          ))}
+                      </div>
+                    </TabsContent>
+                  ))}
+                </Tabs>
               </CardContent>
             </Card>
           </div>
