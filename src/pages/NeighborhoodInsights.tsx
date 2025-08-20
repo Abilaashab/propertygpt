@@ -259,8 +259,9 @@ const NeighborhoodInsights = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Left Side - Map */}
+          {/* Left Side - Map and Supporting Cards */}
           <div className="space-y-6">
+            {/* Interactive Map */}
             <Card className="border-0 shadow-card-hover bg-gradient-card">
               <CardHeader>
                 <CardTitle className="text-xl text-primary flex items-center">
@@ -274,9 +275,62 @@ const NeighborhoodInsights = () => {
                 </div>
               </CardContent>
             </Card>
+
+            {/* Risk Indicators and Community Vibe - Side by Side */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* Risk Indicators */}
+              <Card className="border-0 shadow-card hover:shadow-card-hover transition-all duration-300 bg-gradient-card">
+                <CardHeader>
+                  <CardTitle className="text-lg text-primary flex items-center">
+                    <Shield className="w-4 h-4 mr-2" />
+                    Risk Indicators
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between p-2 bg-pastel-green/30 rounded-lg">
+                      <div className="flex items-center space-x-2">
+                        <Shield className="w-3 h-3 text-secondary" />
+                        <span className="text-sm font-medium text-card-foreground">Flood Risk</span>
+                      </div>
+                      <span className="text-secondary font-semibold text-sm">Low</span>
+                    </div>
+                    <div className="flex items-center justify-between p-2 bg-pastel-blue/30 rounded-lg">
+                      <div className="flex items-center space-x-2">
+                        <Droplets className="w-3 h-3 text-primary" />
+                        <span className="text-sm font-medium text-card-foreground">Water Supply</span>
+                      </div>
+                      <span className="text-primary font-semibold text-sm">Stable</span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Community Vibe */}
+              <Card className="border-0 shadow-card hover:shadow-card-hover transition-all duration-300 bg-gradient-card">
+                <CardHeader>
+                  <CardTitle className="text-lg text-primary flex items-center">
+                    <Heart className="w-4 h-4 mr-2" />
+                    Community Vibe
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="bg-gradient-pastel p-3 rounded-lg">
+                    <p className="text-card-foreground text-center text-sm">
+                      <span className="font-semibold">Calm, family-oriented, pet friendly</span>
+                    </p>
+                    <div className="flex justify-center space-x-2 mt-2">
+                      <span className="px-2 py-1 bg-white/50 rounded-full text-xs font-medium">Peaceful</span>
+                      <span className="px-2 py-1 bg-white/50 rounded-full text-xs font-medium">Safe</span>
+                      <span className="px-2 py-1 bg-white/50 rounded-full text-xs font-medium">Green</span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
           </div>
 
-          {/* Right Side - Insights Cards */}
+          {/* Right Side - Primary Insights */}
           <div className="space-y-6">
             {/* Lifestyle Score */}
             <Card className="border-0 shadow-card hover:shadow-card-hover transition-all duration-300 bg-gradient-card">
@@ -323,56 +377,6 @@ const NeighborhoodInsights = () => {
                     <p className="text-sm text-card-foreground">
                       <span className="font-semibold text-secondary">Metro expansion</span> planned nearby, driving future growth
                     </p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Risk Indicators */}
-            <Card className="border-0 shadow-card hover:shadow-card-hover transition-all duration-300 bg-gradient-card">
-              <CardHeader>
-                <CardTitle className="text-xl text-primary flex items-center">
-                  <Shield className="w-5 h-5 mr-2" />
-                  Risk Indicators
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between p-3 bg-pastel-green/30 rounded-lg">
-                    <div className="flex items-center space-x-2">
-                      <Shield className="w-4 h-4 text-secondary" />
-                      <span className="font-medium text-card-foreground">Flood Risk</span>
-                    </div>
-                    <span className="text-secondary font-semibold">Low</span>
-                  </div>
-                  <div className="flex items-center justify-between p-3 bg-pastel-blue/30 rounded-lg">
-                    <div className="flex items-center space-x-2">
-                      <Droplets className="w-4 h-4 text-primary" />
-                      <span className="font-medium text-card-foreground">Water Supply</span>
-                    </div>
-                    <span className="text-primary font-semibold">Stable</span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Community Vibe */}
-            <Card className="border-0 shadow-card hover:shadow-card-hover transition-all duration-300 bg-gradient-card">
-              <CardHeader>
-                <CardTitle className="text-xl text-primary flex items-center">
-                  <Heart className="w-5 h-5 mr-2" />
-                  Community Vibe
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="bg-gradient-pastel p-4 rounded-lg">
-                  <p className="text-card-foreground text-center">
-                    <span className="font-semibold">Calm, family-oriented, pet friendly</span>
-                  </p>
-                  <div className="flex justify-center space-x-4 mt-3">
-                    <span className="px-3 py-1 bg-white/50 rounded-full text-xs font-medium">Peaceful</span>
-                    <span className="px-3 py-1 bg-white/50 rounded-full text-xs font-medium">Safe</span>
-                    <span className="px-3 py-1 bg-white/50 rounded-full text-xs font-medium">Green Spaces</span>
                   </div>
                 </div>
               </CardContent>
