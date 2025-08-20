@@ -314,10 +314,36 @@ const PropertyDetails = () => {
                       <Progress value={90} className="h-3" />
                     </div>
                   </div>
-                  <div className="bg-pastel-green/30 p-4 rounded-lg">
-                    <p className="text-sm text-card-foreground">
-                      <span className="font-semibold text-secondary">Great Deal!</span> This property is priced 5% below the area average, making it an excellent investment opportunity.
-                    </p>
+                  <div className="space-y-4">
+                    <div className="bg-pastel-green/30 p-4 rounded-lg">
+                      <p className="text-sm text-card-foreground">
+                        <span className="font-semibold text-secondary">Great Deal!</span> This property is priced 5% below the area average, making it an excellent investment opportunity.
+                      </p>
+                    </div>
+                    
+                    {/* AI Insights */}
+                    <div className="bg-primary/5 p-4 rounded-lg border border-primary/10">
+                      <div className="flex items-start gap-2">
+                        <span className="text-primary text-lg">💡</span>
+                        <div>
+                          <p className="font-medium text-sm text-primary mb-2">AI Insights: Why this Price?</p>
+                          <ul className="text-xs text-muted-foreground space-y-1.5">
+                            <li className="flex items-start gap-1.5">
+                              <span className="text-primary">•</span>
+                              <span>Slightly smaller living room compared to similar flats in the area.</span>
+                            </li>
+                            <li className="flex items-start gap-1.5">
+                              <span className="text-primary">•</span>
+                              <span>No clubhouse or swimming pool amenities, unlike nearby premium projects.</span>
+                            </li>
+                            <li className="flex items-start gap-1.5">
+                              <span className="text-primary">•</span>
+                              <span>Older construction (2018) compared to newer developments in the vicinity.</span>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </CardContent>
