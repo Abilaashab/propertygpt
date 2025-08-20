@@ -1,13 +1,30 @@
-import { ArrowLeft, ArrowRight, Eye, Camera, Heart, Share2, MapPin, Car, Train, GraduationCap, Shield, Users, TrendingUp, Calculator, MessageCircle, Youtube, Twitter, Instagram } from "lucide-react";
+import { ArrowLeft, ArrowRight, Eye, Camera, Heart, Share2, MapPin, Car, Train, GraduationCap, Shield, Users, TrendingUp, Calculator, MessageCircle, Youtube, Twitter, Instagram, ChevronDown, ChevronUp, CheckCircle, HelpCircle } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Link } from "react-router-dom";
 import property2 from "@/assets/property2.jpg";
+import { useState } from "react";
 
 const PropertyDetails = () => {
+  const [isQuestionsOpen, setIsQuestionsOpen] = useState(false);
+
+  const builderQuestions = [
+    "What is the total maintenance charge per month and does it increase yearly?",
+    "Are there any pending legal clearances or approvals for this project?",
+    "Since it was built in 2018, have there been any structural renovations or repairs?",
+    "Is there a dedicated water supply (borewell or BWSSB), and how is the summer water situation?",
+    "Are power backup and lift facilities included in this property?",
+    "What are the parking arrangements (reserved parking or shared)?",
+    "Are there any society rules or restrictions (pets, rentals, etc.)?",
+    "Has the area experienced any flooding or drainage issues in the last 5 years?",
+    "Are there any upcoming infrastructure projects nearby (metro extension, road widening)?",
+    "Is the price negotiable, and are there any hidden charges (registration, GST, etc.)?"
+  ];
+
   const neighborhoodData = [
     {
       icon: GraduationCap,
@@ -344,6 +361,52 @@ const PropertyDetails = () => {
                         </div>
                       </div>
                     </div>
+                    
+                    {/* Questions to Ask Builder */}
+                    <Collapsible open={isQuestionsOpen} onOpenChange={setIsQuestionsOpen}>
+                      <CollapsibleTrigger asChild>
+                        <div className="bg-secondary/5 p-4 rounded-lg border border-secondary/10 cursor-pointer hover:bg-secondary/10 transition-colors duration-200">
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                              <span className="text-lg">🤔</span>
+                              <p className="font-medium text-sm text-primary">Questions to Ask the Builder Before Finalizing</p>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <span className="text-xs text-muted-foreground">
+                                {isQuestionsOpen ? 'Hide' : 'Show'} questions
+                              </span>
+                              {isQuestionsOpen ? (
+                                <ChevronUp className="w-4 h-4 text-muted-foreground" />
+                              ) : (
+                                <ChevronDown className="w-4 h-4 text-muted-foreground" />
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      </CollapsibleTrigger>
+                      
+                      <CollapsibleContent className="mt-2">
+                        <div className="bg-secondary/5 p-4 rounded-lg border border-secondary/10">
+                          <div className="space-y-3">
+                            {builderQuestions.map((question, index) => (
+                              <div key={index} className="flex items-start gap-3 p-2 rounded hover:bg-background/50 transition-colors duration-200">
+                                <HelpCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
+                                <span className="text-xs text-muted-foreground leading-relaxed">{question}</span>
+                              </div>
+                            ))}
+                            
+                            <div className="mt-4 pt-3 border-t border-secondary/20">
+                              <div className="flex items-start gap-2">
+                                <span className="text-sm">💡</span>
+                                <p className="text-xs text-muted-foreground italic">
+                                  Tip: Always cross-check these answers with official documents before buying.
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CollapsibleContent>
+                    </Collapsible>
                   </div>
                 </div>
               </CardContent>
