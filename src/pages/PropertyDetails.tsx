@@ -71,7 +71,7 @@ const PropertyDetails = () => {
       author: 'Bengaluru Living',
       date: '2 weeks ago',
       stats: '1.2K views',
-      image: '/public/youtube_thumbnail.jpeg',
+      image: '/youtube_thumbnail.jpeg',
       url: 'https://youtube.com/whitefield-review',
     },
     {
@@ -83,7 +83,7 @@ const PropertyDetails = () => {
       author: 'u/whitefield_resident',
       date: '1 month ago',
       stats: '231 upvotes',
-      image: '/public/reddit_thumbnail.jpeg',
+      image: '/reddit_thumbnail.jpeg',
       url: 'https://reddit.com/whitefield-commute',
     },
     {
@@ -95,7 +95,7 @@ const PropertyDetails = () => {
       author: '@RealEstateGuru',
       date: '3 days ago',
       stats: '45 retweets',
-      image: '/public/twitter_thumbnail.jpeg',
+      image: '/twitter_thumbnail.jpeg',
       url: 'https://twitter.com/realestateguru/status/12345',
     },
     {
@@ -107,7 +107,7 @@ const PropertyDetails = () => {
       author: 'fitness_enthusiast',
       date: '1 day ago',
       stats: '342 likes',
-      image: '/public/instagram_thumbnail.jpeg',
+      image: '/instagram_thumbnail.jpeg',
       url: 'https://instagram.com/p/whitefield-park',
     },
   ];
