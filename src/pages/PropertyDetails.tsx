@@ -113,58 +113,58 @@ const PropertyDetails = () => {
   ];
 
   // Social Media Card Component
-  const SocialMediaCard = ({ post }: { post: any }) => (
-    <Card className="overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1 h-full flex flex-col">
-      {post.image && (
-        <div className="relative h-40 overflow-hidden">
-          <img 
-            src={post.image} 
-            alt={post.title || post.content.substring(0, 30)} 
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute top-2 left-2 flex items-center space-x-1 bg-black/70 text-white text-xs px-2 py-1 rounded-full">
-            {post.icon}
-            <span>{post.platform}</span>
-          </div>
+const SocialMediaCard = ({ post }: { post: any }) => (
+  <Card className="overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1 h-full flex flex-col touch-manipulation">
+    {post.image && (
+      <div className="relative h-32 sm:h-40 overflow-hidden">
+        <img 
+          src={post.image} 
+          alt={post.title || post.content.substring(0, 30)} 
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute top-1.5 sm:top-2 left-1.5 sm:left-2 flex items-center space-x-1 bg-black/70 text-white text-xs px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full">
+          {post.icon}
+          <span className="text-xs">{post.platform}</span>
         </div>
-      )}
-      <CardContent className="p-4 flex-1 flex flex-col">
-        <div className="flex-1">
-          {post.title && (
-            <h3 className="font-semibold text-lg mb-2 line-clamp-2">{post.title}</h3>
-          )}
-          <p className="text-muted-foreground text-sm mb-4 line-clamp-3">
-            {post.content}
-          </p>
+      </div>
+    )}
+    <CardContent className="p-3 sm:p-4 flex-1 flex flex-col">
+      <div className="flex-1">
+        {post.title && (
+          <h3 className="font-semibold text-sm sm:text-base lg:text-lg mb-1 sm:mb-2 line-clamp-2">{post.title}</h3>
+        )}
+        <p className="text-muted-foreground text-xs sm:text-sm mb-3 sm:mb-4 line-clamp-3">
+          {post.content}
+        </p>
+      </div>
+      
+      <div className="mt-auto">
+        <div className="flex items-center justify-between text-xs text-muted-foreground mb-2 sm:mb-3">
+          <div className="flex items-center space-x-1 sm:space-x-2 min-w-0 flex-1">
+            <Avatar className="h-4 w-4 sm:h-6 sm:w-6 flex-shrink-0">
+              <AvatarImage src={`https://ui-avatars.com/api/?name=${encodeURIComponent(post.author)}&background=random`} />
+              <AvatarFallback className="text-xs">{post.author.charAt(0)}</AvatarFallback>
+            </Avatar>
+            <span className="truncate text-xs">{post.author}</span>
+          </div>
+          <span className="text-xs flex-shrink-0">{post.date}</span>
         </div>
         
-        <div className="mt-auto">
-          <div className="flex items-center justify-between text-xs text-muted-foreground mb-3">
-            <div className="flex items-center space-x-2">
-              <Avatar className="h-6 w-6">
-                <AvatarImage src={`https://ui-avatars.com/api/?name=${encodeURIComponent(post.author)}&background=random`} />
-                <AvatarFallback>{post.author.charAt(0)}</AvatarFallback>
-              </Avatar>
-              <span>{post.author}</span>
-            </div>
-            <span>{post.date}</span>
-          </div>
-          
-          <div className="flex items-center justify-between">
-            <span className="text-xs text-muted-foreground">{post.stats}</span>
-            <a 
-              href={post.url} 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="text-sm font-medium text-primary hover:underline flex items-center"
-            >
-              View on {post.platform} <ArrowRight className="w-4 h-4 ml-1" />
-            </a>
-          </div>
+        <div className="flex items-center justify-between">
+          <span className="text-xs text-muted-foreground">{post.stats}</span>
+          <a 
+            href={post.url} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="text-xs sm:text-sm font-medium text-primary hover:underline flex items-center touch-manipulation"
+          >
+            View <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 ml-1" />
+          </a>
         </div>
-      </CardContent>
-    </Card>
-  );
+      </div>
+    </CardContent>
+  </Card>
+);
 
   return (
     <div className="min-h-screen bg-background">
@@ -182,13 +182,13 @@ const PropertyDetails = () => {
         </div>
       </header>
 
-      <div className="container mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+      <div className="container mx-auto px-2 sm:px-4 py-4 sm:py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
           {/* Main Content */}
-          <div className="lg:col-span-3 space-y-8">
+          <div className="lg:col-span-3 space-y-4 sm:space-y-6 lg:space-y-8">
             {/* Hero Section */}
             <Card className="overflow-hidden border-0 shadow-card-hover bg-gradient-card">
-              <div className="relative h-80 md:h-96">
+              <div className="relative h-48 sm:h-64 md:h-80 lg:h-96">
                 <img
                   src={property2}
                   alt="Lakshmi Enclave"
@@ -199,34 +199,35 @@ const PropertyDetails = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
                 
                 {/* Hero Actions */}
-                <div className="absolute top-4 right-4 flex space-x-2">
-                  <Button size="sm" variant="secondary" className="bg-gradient-primary hover:shadow-glow transition-all duration-300">
-                    <Heart className="w-4 h-4 mr-2" />
-                    Save
+                <div className="absolute top-2 sm:top-4 right-2 sm:right-4 flex flex-col sm:flex-row space-y-1 sm:space-y-0 sm:space-x-2">
+                  <Button size="sm" variant="secondary" className="bg-gradient-primary hover:shadow-glow transition-all duration-300 text-xs sm:text-sm touch-manipulation">
+                    <Heart className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
+                    <span className="hidden sm:inline">Save</span>
                   </Button>
-                  <Button size="sm" variant="secondary" className="bg-gradient-primary hover:shadow-glow transition-all duration-300">
-                    <Share2 className="w-4 h-4 mr-2" />
-                    Share
+                  <Button size="sm" variant="secondary" className="bg-gradient-primary hover:shadow-glow transition-all duration-300 text-xs sm:text-sm touch-manipulation">
+                    <Share2 className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
+                    <span className="hidden sm:inline">Share</span>
                   </Button>
                 </div>
 
                 {/* Action Buttons */}
-                <div className="absolute bottom-4 right-4 space-x-2 flex">
-                  <Link to="/neighborhood/lakshmi-enclave">
-                    <Button variant="secondary" className="bg-gradient-primary hover:shadow-glow transition-all duration-300">
-                      <MapPin className="w-4 h-4 mr-2" />
-                      View Neighborhood Insights
+                <div className="absolute bottom-2 sm:bottom-4 left-2 right-2 sm:left-4 sm:right-4 flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2">
+                  <Link to="/neighborhood/lakshmi-enclave" className="flex-1">
+                    <Button variant="secondary" className="bg-gradient-primary hover:shadow-glow transition-all duration-300 w-full text-xs sm:text-sm touch-manipulation">
+                      <MapPin className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
+                      <span className="truncate">View Neighborhood</span>
                     </Button>
                   </Link>
-                  <Button className="bg-gradient-primary hover:shadow-glow transition-all duration-300">
-                    <Eye className="w-5 h-5 mr-2" />
-                    View in VR/3D
+                  <Button className="bg-gradient-primary hover:shadow-glow transition-all duration-300 text-xs sm:text-sm touch-manipulation">
+                    <Eye className="w-4 h-4 sm:w-5 sm:h-5 mr-1 sm:mr-2" />
+                    <span className="hidden sm:inline">View in VR/3D</span>
+                    <span className="sm:hidden">VR Tour</span>
                   </Button>
                 </div>
 
                 {/* Property Badge */}
-                <div className="absolute bottom-4 left-4">
-                  <span className="bg-secondary text-secondary-foreground px-3 py-2 rounded-full text-sm font-medium backdrop-blur-sm">
+                <div className="absolute top-2 sm:top-4 left-2 sm:left-4">
+                  <span className="bg-secondary text-secondary-foreground px-2 sm:px-3 py-1 sm:py-2 rounded-full text-xs sm:text-sm font-medium backdrop-blur-sm">
                     Premium Property
                   </span>
                 </div>
@@ -234,42 +235,42 @@ const PropertyDetails = () => {
             </Card>
 
             {/* Property Title & Info */}
-            <div className="space-y-6">
-              <div>
-                <h1 className="text-3xl md:text-4xl font-bold text-primary mb-2">
+            <div className="space-y-4 sm:space-y-6">
+              <div className="px-2 sm:px-0">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-2">
                   Lakshmi Enclave, Bengaluru
                 </h1>
-                <p className="text-2xl md:text-3xl font-bold text-secondary mb-4">₹78,00,000</p>
-                <div className="flex items-center text-muted-foreground">
-                  <MapPin className="w-4 h-4 mr-2" />
+                <p className="text-xl sm:text-2xl md:text-3xl font-bold text-secondary mb-3 sm:mb-4">₹78,00,000</p>
+                <div className="flex items-center text-muted-foreground text-sm sm:text-base">
+                  <MapPin className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2 flex-shrink-0" />
                   Whitefield, Bengaluru East
                 </div>
               </div>
 
               {/* Info Grid */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <Card className="p-4 text-center hover:shadow-card-hover transition-all duration-300 bg-gradient-card border-0">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+                <Card className="p-3 sm:p-4 text-center hover:shadow-card-hover transition-all duration-300 bg-gradient-card border-0 touch-manipulation">
                   <CardContent className="p-0">
-                    <div className="text-2xl font-bold text-secondary">3</div>
-                    <div className="text-sm text-muted-foreground">Bedrooms</div>
+                    <div className="text-xl sm:text-2xl font-bold text-secondary">3</div>
+                    <div className="text-xs sm:text-sm text-muted-foreground">Bedrooms</div>
                   </CardContent>
                 </Card>
-                <Card className="p-4 text-center hover:shadow-card-hover transition-all duration-300 bg-gradient-card border-0">
+                <Card className="p-3 sm:p-4 text-center hover:shadow-card-hover transition-all duration-300 bg-gradient-card border-0 touch-manipulation">
                   <CardContent className="p-0">
-                    <div className="text-2xl font-bold text-secondary">1250</div>
-                    <div className="text-sm text-muted-foreground">Sq Ft</div>
+                    <div className="text-xl sm:text-2xl font-bold text-secondary">1250</div>
+                    <div className="text-xs sm:text-sm text-muted-foreground">Sq Ft</div>
                   </CardContent>
                 </Card>
-                <Card className="p-4 text-center hover:shadow-card-hover transition-all duration-300 bg-gradient-card border-0">
+                <Card className="p-3 sm:p-4 text-center hover:shadow-card-hover transition-all duration-300 bg-gradient-card border-0 touch-manipulation">
                   <CardContent className="p-0">
-                    <div className="text-2xl font-bold text-secondary">2</div>
-                    <div className="text-sm text-muted-foreground">Bathrooms</div>
+                    <div className="text-xl sm:text-2xl font-bold text-secondary">2</div>
+                    <div className="text-xs sm:text-sm text-muted-foreground">Bathrooms</div>
                   </CardContent>
                 </Card>
-                <Card className="p-4 text-center hover:shadow-card-hover transition-all duration-300 bg-gradient-card border-0">
+                <Card className="p-3 sm:p-4 text-center hover:shadow-card-hover transition-all duration-300 bg-gradient-card border-0 touch-manipulation">
                   <CardContent className="p-0">
-                    <div className="text-2xl font-bold text-secondary">8 min</div>
-                    <div className="text-sm text-muted-foreground">To Metro</div>
+                    <div className="text-xl sm:text-2xl font-bold text-secondary">8 min</div>
+                    <div className="text-xs sm:text-sm text-muted-foreground">To Metro</div>
                   </CardContent>
                 </Card>
               </div>
@@ -277,25 +278,25 @@ const PropertyDetails = () => {
 
             {/* Neighborhood Insights */}
             <Card className="border-0 shadow-card bg-gradient-card">
-              <CardHeader>
-                <CardTitle className="text-2xl text-primary flex items-center">
-                  <MapPin className="w-6 h-6 mr-2" />
+              <CardHeader className="p-3 sm:p-4 lg:p-6">
+                <CardTitle className="text-lg sm:text-xl lg:text-2xl text-primary flex items-center">
+                  <MapPin className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 mr-2" />
                   Neighborhood Insights
                 </CardTitle>
               </CardHeader>
-              <CardContent>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <CardContent className="p-3 sm:p-4 lg:p-6 pt-0">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                   {neighborhoodData.map((item, index) => (
-                    <Card key={index} className="p-4 hover:shadow-card-hover transition-all duration-300 bg-pastel-blue/30 border-0 group">
+                    <Card key={index} className="p-3 sm:p-4 hover:shadow-card-hover transition-all duration-300 bg-pastel-blue/30 border-0 group touch-manipulation">
                       <CardContent className="p-0">
-                        <div className="flex items-start space-x-3">
-                          <div className="p-2 bg-white rounded-lg group-hover:scale-110 transition-transform duration-300">
-                            <item.icon className={`w-5 h-5 ${item.color}`} />
+                        <div className="flex items-start space-x-2 sm:space-x-3">
+                          <div className="p-1.5 sm:p-2 bg-white rounded-lg group-hover:scale-110 transition-transform duration-300 flex-shrink-0">
+                            <item.icon className={`w-4 h-4 sm:w-5 sm:h-5 ${item.color}`} />
                           </div>
-                          <div className="flex-1">
-                            <h4 className="font-semibold text-primary">{item.title}</h4>
-                            <p className="text-lg font-bold text-card-foreground">{item.value}</p>
-                            <p className="text-sm text-muted-foreground">{item.description}</p>
+                          <div className="flex-1 min-w-0">
+                            <h4 className="font-semibold text-primary text-sm sm:text-base">{item.title}</h4>
+                            <p className="text-base sm:text-lg font-bold text-card-foreground truncate">{item.value}</p>
+                            <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2">{item.description}</p>
                           </div>
                         </div>
                       </CardContent>
@@ -304,29 +305,29 @@ const PropertyDetails = () => {
                 </div>
                 
                 {/* Religious & Cultural Places */}
-                <div className="mt-6">
-                  <h3 className="text-lg font-semibold text-primary mb-4">🛕 Religious & Cultural Places Nearby</h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="mt-4 sm:mt-6">
+                  <h3 className="text-base sm:text-lg font-semibold text-primary mb-3 sm:mb-4">🛕 Religious & Cultural Places Nearby</h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     {[
                       { name: 'ISKCON Temple', distance: '3.5 km', icon: '🛕' },
                       { name: 'St. Joseph\'s Church', distance: '2.1 km', icon: '⛪' },
                       { name: 'Masjid-E-Khadria', distance: '4 km', icon: '🕌' },
                       { name: 'Sri Sathya Sai Baba Ashram', distance: '5.2 km', icon: '🕉️' },
                     ].map((place, index) => (
-                      <Card key={index} className="p-3 hover:shadow-card-hover transition-all duration-300 bg-pastel-blue/30 border-0 group">
+                      <Card key={index} className="p-2.5 sm:p-3 hover:shadow-card-hover transition-all duration-300 bg-pastel-blue/30 border-0 group touch-manipulation">
                         <CardContent className="p-0">
-                          <div className="flex items-center space-x-3">
-                            <div className="text-2xl">{place.icon}</div>
-                            <div>
-                              <p className="font-medium text-card-foreground">{place.name}</p>
-                              <p className="text-sm text-muted-foreground">{place.distance} away</p>
+                          <div className="flex items-center space-x-2 sm:space-x-3">
+                            <div className="text-xl sm:text-2xl flex-shrink-0">{place.icon}</div>
+                            <div className="min-w-0 flex-1">
+                              <p className="font-medium text-card-foreground text-sm sm:text-base truncate">{place.name}</p>
+                              <p className="text-xs sm:text-sm text-muted-foreground">{place.distance} away</p>
                             </div>
                           </div>
                         </CardContent>
                       </Card>
                     ))}
                   </div>
-                  <p className="text-sm text-muted-foreground mt-3 italic">✨ Explore the spiritual and cultural diversity around Whitefield.</p>
+                  <p className="text-xs sm:text-sm text-muted-foreground mt-2 sm:mt-3 italic px-2 sm:px-0">✨ Explore the spiritual and cultural diversity around Whitefield.</p>
                 </div>
               </CardContent>
             </Card>

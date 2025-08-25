@@ -88,61 +88,61 @@ const PropertyAssistant = () => {
         </div>
       </header>
 
-      <div className="container mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+      <div className="container mx-auto px-2 sm:px-4 py-4 sm:py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 max-w-7xl mx-auto">
           {/* Property Snapshot - Left Side */}
-          <div className="lg:col-span-1">
-            <div className="sticky top-24">
+          <div className="lg:col-span-1 order-2 lg:order-1">
+            <div className="sticky top-20 sm:top-24">
               <Card className="border-0 shadow-card-hover bg-card/95 backdrop-blur-sm">
-                <CardHeader>
-                  <CardTitle className="text-lg text-primary flex items-center">
-                    <Home className="w-5 h-5 mr-2" />
+                <CardHeader className="p-3 sm:p-4 lg:p-6">
+                  <CardTitle className="text-base sm:text-lg text-primary flex items-center">
+                    <Home className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
                     Property Overview
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="p-3 sm:p-4 lg:p-6 pt-0 space-y-3 sm:space-y-4">
                   <div className="relative">
                     <img
                       src={property2}
                       alt="Lakshmi Enclave"
-                      className="w-full h-32 object-cover rounded-lg"
+                      className="w-full h-24 sm:h-32 object-cover rounded-lg"
                     />
-                    <div className="absolute top-2 left-2">
-                      <span className="bg-secondary text-secondary-foreground px-2 py-1 rounded-full text-xs font-medium">
+                    <div className="absolute top-1.5 sm:top-2 left-1.5 sm:left-2">
+                      <span className="bg-secondary text-secondary-foreground px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full text-xs font-medium">
                         Premium
                       </span>
                     </div>
                   </div>
                   
-                  <div className="space-y-3">
-                    <h3 className="font-bold text-xl text-primary">Lakshmi Enclave</h3>
-                    <div className="flex items-center text-muted-foreground text-sm">
-                      <MapPin className="w-4 h-4 mr-1" />
-                      Whitefield, Bengaluru
+                  <div className="space-y-2 sm:space-y-3">
+                    <h3 className="font-bold text-lg sm:text-xl text-primary truncate">Lakshmi Enclave</h3>
+                    <div className="flex items-center text-muted-foreground text-xs sm:text-sm">
+                      <MapPin className="w-3 h-3 sm:w-4 sm:h-4 mr-1 flex-shrink-0" />
+                      <span className="truncate">Whitefield, Bengaluru</span>
                     </div>
-                    <div className="flex items-center space-x-2">
-                      <DollarSign className="w-5 h-5 text-secondary" />
-                      <span className="text-2xl font-bold text-secondary">₹78L</span>
+                    <div className="flex items-center space-x-1 sm:space-x-2">
+                      <DollarSign className="w-4 h-4 sm:w-5 sm:h-5 text-secondary flex-shrink-0" />
+                      <span className="text-lg sm:text-2xl font-bold text-secondary">₹78L</span>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3 pt-3 border-t">
+                  <div className="grid grid-cols-2 gap-2 sm:gap-3 pt-2 sm:pt-3 border-t">
                     <div className="text-center p-2 bg-pastel-blue/30 rounded-lg">
-                      <div className="text-lg font-bold text-primary">3</div>
+                      <div className="text-base sm:text-lg font-bold text-primary">3</div>
                       <div className="text-xs text-muted-foreground">Bedrooms</div>
                     </div>
                     <div className="text-center p-2 bg-pastel-green/30 rounded-lg">
-                      <div className="text-lg font-bold text-primary">1250</div>
+                      <div className="text-base sm:text-lg font-bold text-primary">1250</div>
                       <div className="text-xs text-muted-foreground">Sq Ft</div>
                     </div>
                   </div>
 
-                  <div className="space-y-2 pt-3 border-t">
-                    <div className="text-sm">
+                  <div className="space-y-1.5 sm:space-y-2 pt-2 sm:pt-3 border-t">
+                    <div className="text-xs sm:text-sm">
                       <span className="font-medium">Loan Status:</span>
                       <span className="text-secondary ml-2">Pre-approved</span>
                     </div>
-                    <div className="text-sm">
+                    <div className="text-xs sm:text-sm">
                       <span className="font-medium">Document Status:</span>
                       <span className="text-secondary ml-2">Under Review</span>
                     </div>
@@ -153,18 +153,18 @@ const PropertyAssistant = () => {
           </div>
 
           {/* Chat Interface - Right Side */}
-          <div className="lg:col-span-2">
-            <Card className="border-0 shadow-card-hover bg-card/95 backdrop-blur-sm h-[600px] flex flex-col">
-              <CardHeader className="border-b bg-gradient-primary text-white rounded-t-lg">
-                <CardTitle className="flex items-center">
-                  <Bot className="w-6 h-6 mr-2" />
+          <div className="lg:col-span-2 order-1 lg:order-2">
+            <Card className="border-0 shadow-card-hover bg-card/95 backdrop-blur-sm h-[500px] sm:h-[600px] flex flex-col">
+              <CardHeader className="border-b bg-gradient-primary text-white rounded-t-lg p-3 sm:p-4 lg:p-6">
+                <CardTitle className="flex items-center text-sm sm:text-base lg:text-lg">
+                  <Bot className="w-5 h-5 sm:w-6 sm:h-6 mr-2" />
                   PropertyGPT Assistant
-                  <span className="ml-auto text-sm opacity-80">Online</span>
+                  <span className="ml-auto text-xs sm:text-sm opacity-80">Online</span>
                 </CardTitle>
               </CardHeader>
 
               {/* Messages Area */}
-              <CardContent className="flex-1 overflow-y-auto p-6 space-y-4">
+              <CardContent className="flex-1 overflow-y-auto p-3 sm:p-4 lg:p-6 space-y-3 sm:space-y-4">
                 {messages.map((message) => (
                   <div
                     key={message.id}
