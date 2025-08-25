@@ -218,11 +218,18 @@ const SocialMediaCard = ({ post }: { post: any }) => (
                       <span className="truncate">View Neighborhood</span>
                     </Button>
                   </Link>
-                  <Button className="bg-gradient-primary hover:shadow-glow transition-all duration-300 text-xs sm:text-sm touch-manipulation">
-                    <Eye className="w-4 h-4 sm:w-5 sm:h-5 mr-1 sm:mr-2" />
-                    <span className="hidden sm:inline">View in VR/3D</span>
-                    <span className="sm:hidden">VR Tour</span>
-                  </Button>
+                  <a 
+                    href="https://my.matterport.com/show/?m=jm5WwEA3HUN&log=0&help=0&nt=0&play=1&qs=0&brand=1&dh=1&tour=1&gt=1&hr=1&mls=0&mt=1&tagNav=1&pin=1&portal=1&f=1&fp=1&nozoom=0&search=1&wh=1&kb=1&lp=0&title=0&tourcta=1&vr=1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1"
+                  >
+                    <Button className="bg-gradient-primary hover:shadow-glow transition-all duration-300 w-full text-xs sm:text-sm touch-manipulation">
+                      <Eye className="w-4 h-4 sm:w-5 sm:h-5 mr-1 sm:mr-2" />
+                      <span className="hidden sm:inline">View in 3D</span>
+                      <span className="sm:hidden">3D Tour</span>
+                    </Button>
+                  </a>
                 </div>
 
                 {/* Property Badge */}
