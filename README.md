@@ -1,73 +1,133 @@
-# Welcome to your Lovable project
+# Lovable Real Estate Agent
 
-## Project info
+A modern, AI-powered real estate platform that helps users find their dream properties with intelligent search, neighborhood insights, and personalized recommendations.
 
-**URL**: https://lovable.dev/projects/559956d5-449b-4237-81e3-e09cf494a765
+## 🚀 Features
 
-## How can I edit this code?
+### Property Discovery
+- Browse and search properties with advanced filters
+- Detailed property listings with high-quality images
+- Interactive property cards with key information
+- Save favorite properties for later
 
-There are several ways of editing your application.
+### AI-Powered Assistant
+- Get personalized property recommendations
+- Ask questions about properties and neighborhoods
+- Schedule property viewings through the chat interface
 
-**Use Lovable**
+### Neighborhood Insights
+- Detailed neighborhood profiles with key metrics
+- Compare different neighborhoods side by side
+- View local amenities, schools, and transportation options
+- Crime rates and safety information
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/559956d5-449b-4237-81e3-e09cf494a765) and start prompting.
+### Home Hub Services
+- Book professional movers
+- Hire cleaning services
+- Pay property taxes
+- Explore loan transfer options
+- Connect with interior designers
 
-Changes made via Lovable will be committed automatically to this repo.
+### User Experience
+- Responsive design that works on all devices
+- Dark/light theme support
+- Intuitive navigation
+- Fast and smooth performance
 
-**Use your preferred IDE**
+## 🛠️ Tech Stack
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+- **Frontend**: React 18, TypeScript, Vite
+- **UI Components**: shadcn/ui
+- **Styling**: Tailwind CSS
+- **State Management**: React Query
+- **Routing**: React Router
+- **Form Handling**: React Hook Form
+- **Icons**: Lucide Icons
+- **Build Tool**: Vite
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## 🚀 Getting Started
 
-Follow these steps:
+### Prerequisites
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+- Node.js 16+ and npm 8+
+- Git
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+### Installation
 
-# Step 3: Install the necessary dependencies.
-npm i
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/yourusername/lovable-real-estate-agent.git
+   cd lovable-real-estate-agent/nextgen-property-ai-40
+   ```
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+4. Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+## 📂 Project Structure
+
+```
+src/
+├── assets/           # Static assets like images
+├── components/       # Reusable UI components
+│   ├── ui/          # shadcn/ui components
+│   ├── Header.tsx   # Main navigation header
+│   ├── PropertyCard.tsx # Property listing card
+│   └── ...
+├── pages/           # Page components
+│   ├── HomeHub.tsx  # Home services hub
+│   ├── PropertyDetails.tsx # Property details page
+│   ├── NeighborhoodInsights.tsx # Neighborhood information
+│   └── ...
+├── App.tsx         # Main application component
+└── main.tsx        # Application entry point
 ```
 
-**Edit a file directly in GitHub**
+## 🔧 Available Scripts
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build
+- `npm run lint` - Run ESLint
+- `npm run type-check` - Run TypeScript type checking
 
-**Use GitHub Codespaces**
+## 🌐 Deployment
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+### Vercel (Recommended)
 
-## What technologies are used for this project?
+1. Push your code to a GitHub repository
+2. Import the repository to Vercel
+3. Vercel will automatically detect the Vite project and deploy it
 
-This project is built with:
+### Netlify
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+1. Push your code to a GitHub repository
+2. Create a new site in Netlify and import the repository
+3. Set the build command to `npm run build`
+4. Set the publish directory to `dist`
 
-## How can I deploy this project?
+## 🤝 Contributing
 
-Simply open [Lovable](https://lovable.dev/projects/559956d5-449b-4237-81e3-e09cf494a765) and click on Share -> Publish.
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-## Can I connect a custom domain to my Lovable project?
+## 📄 License
 
-Yes, you can!
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## 🙏 Acknowledgments
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+- [shadcn/ui](https://ui.shadcn.com/) for the beautiful components
+- [Tailwind CSS](https://tailwindcss.com/) for the utility-first CSS framework
+- [Vite](https://vitejs.dev/) for the fast development experience
